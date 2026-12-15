@@ -2,7 +2,6 @@ package cloud_foundry
 
 import (
 	"encoding/json"
-	"fmt"
 	"testing"
 
 	"net/http"
@@ -343,12 +342,12 @@ func (m *mockApplication) setupMockRoutes() []testutil.MockRoute {
 		m.generateMockRoute("/v3/organizations", m.g.Paged([]string{m.organization().JSON}), "names="+m.organization().Name+"&"+pagingQueryString),
 		m.generateMockRoute("/v3/spaces", m.g.Paged([]string{m.space().JSON}), "names="+m.space().Name+"&organization_guids="+m.organization().GUID+"&"+pagingQueryString),
 		m.generateMockRoute("/v3/organizations/"+m.organization().GUID, m.g.Single(m.organization().JSON), ""),
-		m.generateMockRoute(fmt.Sprintf(v3apps+m.application().GUID), m.g.Single(m.application().JSON), ""),
-		m.generateMockRoute(fmt.Sprintf(v3apps+m.application().GUID+"/env"), m.g.Single(m.env().JSON), ""),
-		m.generateMockRoute(fmt.Sprintf(v3apps+m.application().GUID+"/processes"), m.g.Paged(m.processes()), pagingQueryString),
-		m.generateMockRoute(fmt.Sprintf(v3apps+m.application().GUID+"/routes"), m.g.Paged(m.routes()), ""),
-		m.generateMockRoute(fmt.Sprintf(v3apps+m.application().GUID+"/sidecars"), m.g.Paged(m.sidecars()), ""),
-		m.generateMockRoute(fmt.Sprintf(v3apps+m.application().GUID+"/droplets/current"), m.g.Single(m.droplet().JSON), ""),
+		m.generateMockRoute(v3apps+m.application().GUID, m.g.Single(m.application().JSON), ""),
+		m.generateMockRoute(v3apps+m.application().GUID+"/env", m.g.Single(m.env().JSON), ""),
+		m.generateMockRoute(v3apps+m.application().GUID+"/processes", m.g.Paged(m.processes()), pagingQueryString),
+		m.generateMockRoute(v3apps+m.application().GUID+"/routes", m.g.Paged(m.routes()), ""),
+		m.generateMockRoute(v3apps+m.application().GUID+"/sidecars", m.g.Paged(m.sidecars()), ""),
+		m.generateMockRoute(v3apps+m.application().GUID+"/droplets/current", m.g.Single(m.droplet().JSON), ""),
 	)
 	return append(m.mockRoutes, routes...)
 }
